@@ -1,0 +1,289 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    --background: #dce0e0;
+    --text: #384343;
+    --light: #f0f1ee;
+
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Helvetica, Arial, sans-serif;
+    transition: background 1.5s, color 1.5s;
+}
+
+/* 날씨별 색상 */
+
+body[data-weather="sunny"] {
+    --background: #eee9d9;
+    --text: #38382b;
+    --light: #fff7c5;
+}
+
+body[data-weather="cloudy"] {
+    --background: #dce0e0;
+    --text: #384343;
+    --light: #f0f1ee;
+}
+
+body[data-weather="rain"] {
+    --background: #a9bbc8;
+    --text: #203544;
+    --light: #d5e1e9;
+}
+
+body[data-weather="snow"] {
+    --background: #edf0f2;
+    --text: #424c58;
+    --light: #ffffff;
+}
+
+body[data-weather="fog"] {
+    --background: #d5d4cc;
+    --text: #44443e;
+    --light: #e8e7df;
+}
+
+body[data-weather="night"] {
+    --background: #222e3c;
+    --text: #e0e4e8;
+    --light: #96abc1;
+}
+
+/* 전체 레이아웃 */
+
+header, main, footer {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 60px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid currentColor;
+    font-size: 13px;
+}
+
+/* 날씨 정보 */
+
+.weather {
+    position: relative;
+    min-height: 380px;
+    padding: 70px 0;
+}
+
+#location {
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: 100px;
+    font-weight: 400;
+    letter-spacing: -6px;
+    margin: 15px 0;
+}
+
+#temperature {
+    font-size: 32px;
+}
+
+#description {
+    font-size: 14px;
+    max-width: 45%;
+    margin-top: 30px;
+}
+
+/* 원형 조명 그래픽 */
+
+.orb {
+    position: absolute;
+    right: 10%;
+    top: 80px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: var(--light);
+    box-shadow: 0 0 80px 30px var(--light);
+    transition: background 1.5s, box-shadow 1.5s;
+}
+
+/* 음악 리스트 */
+
+h2 {
+    font-size: 30px;
+    font-weight: 400;
+    letter-spacing: -1px;
+}
+
+#playlist a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    border-top: 1px solid currentColor;
+    color: inherit;
+    text-decoration: none;
+}
+
+#playlist a:hover {
+    opacity: 0.5;
+}
+
+#playlist small {
+    display: block;
+    margin-top: 5px;
+    opacity: 0.7;
+}
+
+button, select {
+    background: transparent;
+    color: inherit;
+    border: 1px solid currentColor;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+button {
+    margin-top: 20px;
+}
+
+footer {
+    font-size: 11px;
+    opacity: 0.7;
+}
+
+/* 모바일 화면 */
+
+@media (max-width: 700px) {
+    header, main, footer {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 60px;
+        letter-spacing: -3px;
+    }
+
+    .orb {
+        position: relative;
+        top: auto;
+        right: auto;
+        width: 130px;
+        height: 130px;
+        margin: 60px auto;
+    }
+
+    #description {
+        max-width: 100%;
+    }
+}
+
+/* 상단 구분선 제거 */
+
+header {
+    border-bottom: none;
+}
+
+/* 도시 선택 메뉴 숨기기 */
+
+#city {
+    display: none;
+}
+#location {
+    font-size: inherit;
+    font-family: inherit;
+    font-weight: inherit;
+    letter-spacing: normal;
+    text-transform: none;
+}
+body[data-weather="sunny"] {
+    --background: #eee9d9;
+    --text: #38382b;
+    --light: #fff7c5;
+}
+
+body[data-weather="cloudy"] {
+    --background: #dce0e0;
+    --text: #384343;
+    --light: #f0f1ee;
+}
+
+body[data-weather="rain"] {
+    --background: #a9bbc8;
+    --text: #203544;
+    --light: #d5e1e9;
+}
+
+body[data-weather="snow"] {
+    --background: #edf0f2;
+    --text: #424c58;
+    --light: #ffffff;
+}
+
+body[data-weather="fog"] {
+    --background: #d5d4cc;
+    --text: #44443e;
+    --light: #e8e7df;
+}
+
+body[data-weather="night"],
+body[data-weather="sunny"][data-time="night"] {
+    --background: #222e3c;
+    --text: #e0e4e8;
+    --light: #96abc1;
+}
+
+body[data-weather="cloudy"][data-time="night"] {
+    --background: #373e47;
+    --text: #e0e4e8;
+    --light: #838d99;
+}
+
+body[data-weather="rain"][data-time="night"] {
+    --background: #243746;
+    --text: #dce8f2;
+    --light: #6b91b1;
+}
+
+body[data-weather="snow"][data-time="night"] {
+    --background: #4a535f;
+    --text: #edf0f2;
+    --light: #d4dfe9;
+}
+
+body[data-weather="fog"][data-time="night"] {
+    --background: #444641;
+    --text: #efede2;
+    --light: #a4a69d;
+}
+
+body[data-weather] {
+    background: var(--background);
+    color: var(--text);
+    transition: background 1.5s ease,
+                color 1.5s ease;
+}
+
+.orb {
+    background: var(--light);
+    box-shadow: 0 0 80px 30px var(--light);
+    transition: background 1.5s ease,
+                box-shadow 1.5s ease;
+}
+html, body {
+    width: 100%;
+    overflow-x: hidden;
+    touch-action: manipulation;
+}
+
+input, select, textarea {
+    font-size: 16px;
+}

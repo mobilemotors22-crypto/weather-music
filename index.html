@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music for the Weather</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <div>Music for the Weather</div>
+        <div id="location">Seoul</div>
+
+        <select id="city">
+            <option value="37.5665,126.9780">Seoul</option>
+            <option value="35.6762,139.6503">Tokyo</option>
+            <option value="51.5072,-0.1276">London</option>
+            <option value="48.8566,2.3522">Paris</option>
+            <option value="40.7128,-74.0060">New York</option>
+        </select>
+    </header>
+
+    <main>
+        <section class="weather">
+            <h1 id="weather">Cloudy</h1>
+            <div id="temperature">--°C</div>
+            <div class="orb"></div>
+            <p id="description">Music for the present atmosphere.</p>
+        </section>
+
+        <section class="music">
+            <h2>Now listening</h2>
+            <div id="playlist"></div>
+            <button id="shuffle">Another selection</button>
+        </section>
+    </main>
+
+    <footer>
+        Weather as a listening experience.
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
